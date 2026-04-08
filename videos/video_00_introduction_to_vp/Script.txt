@@ -1,0 +1,76 @@
+Hardware… is an art.
+
+Hardware engineering is basically a modern art museum.
+
+You’ve got the aloof architects,
+curating timeless masterpieces like David, The Creation of Adam, or the Mona Lisa.
+Beautiful. Visionary.
+And if you think about it, absolutely impossible to hang on the wall you actually have.
+
+Then you have the logic designers.
+Meticulous craftsmen, chiseling bits like Renaissance sculptors.
+Every signal has meaning - even the unconnected one. Probably.
+They don't write bugs, they create undocumented features.
+
+Next come the physical designers.
+Hard-working, exhausted, deciding the exact width of the black lines
+on their Piet Mondrian compositions.
+They don’t care what the painting represents —
+only that it fits the frame... and obeys the laws of physics.
+
+Then… you have the verification engineers.
+When they bring their masterpiece to the gallery - it is a toilet.
+Everyone applauds the boldness. The innovation.
+The commentary on modern society.
+
+And then some random hill-billy walks in and actually sits on it.
+Probably a manager.
+And suddenly, everyone is very interested in whether the toilet was above 90% coverage.
+That… is verification.
+
+Take it from me — verification engineering is a mess.
+No one reads the manuals.
+There are no real standards.
+And everyone pretends they totally understand UVM,
+while quietly copy-pasting the same testbench they wrote three jobs ago.
+
+Coverage?
+Methodology?
+Assertions?
+
+Sure. On paper.
+In reality — it’s biblical chaos.
+Genesis-level “let there be light” but no one connected the reset.
+So I decided to do something about it... ignore the god complex.
+
+I love YouTube.
+I’ve suffered through my fair share of coding tutorials — some good, some bad.
+This channel is my attempt to build a real path for verification engineers.
+
+Starting from the basics.
+Building upward.
+Layer by layer.
+Until we reach something resembling… enlightenment.
+
+If you’re in college, studying, or interviewing for a verification role —
+this channel is your guardian angel.
+
+If you’re already working in the field —
+don’t worry, you might still learn a thing or two.
+After all, no one reaches 100% coverage.
+
+Everyone is welcome to try a bite from my tree of knowledge.
+
+So... what is verification?
+
+Well…
+The Torah can’t be explained while standing on one leg.
+And neither can verification.
+
+So you’ll have to stick around and find out.
+
+Enter the pearly gates.
+Leave your bad testbenches behind.
+And welcome…
+
+to Verification Paradise.

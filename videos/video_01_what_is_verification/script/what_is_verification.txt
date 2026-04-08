@@ -1,0 +1,471 @@
+Video Type: Tutorial
+
+<INTRO>
+Welcome back to the Tree of Knowledge.
+
+<TYPES OF KNOWLEDGE>
+Today we’re going to discuss 3 types of knowledge:
+	  Things you know.
+	  Things you know you don't know.
+(and) Things you don't know you don't know.
+
+<on screen>
+Your name, 2+2=4, The powerhouse of the cell
+The recipe for coca cola, the number of stars in the galaxy, the 314th digit of pi
+A law of physics we haven’t discovered yet, Future jobs that don't exist yet, a specific bug in your code
+
+The things you don't know are called "Unknowns" and they divided into 2 categories:
+Things you know they exist, but don't know them - like the recipe for Coca Cola.
+Things you don't know they exist - like aliens... or a girl that likes you.
+And it's imporant we mention those unknowns, since we're gonna get philosophil now.
+
+<FINDING TRUTH>
+Let's start with the fundemental question: "How do we know something is true?"
+That's a loaded question, especially in the age of misinformation.
+But it’s also an important philophical question that dictates logic, mathematics, physics and engineering.
+Because everything we build: software, hardware and even scientific models, eventually crashes into the same wall: how do we prove this works. We need a method to trust our results.
+
+So how do we actually confirm knowledge?
+We can deduce it mathematically.
+We can induce it empirically.
+
+Now here’s the key insight that changes everything:
+One counterexample can destroy a universal claim.
+<quote on screen: Absence of evidence is not evidence of absence>
+But the absence of a counterexample doesn’t necessarily prove correctness.
+
+And this leads to a deeper logical reality:
+You usually can’t prove that something doesn’t exist from observations alone, you can only prove it within a defined system, or with axioms.
+
+This is not philosophical mumbo jumbo.
+This is exactly why verification exists as a discipline.
+Because in engineering, we rarely get the luxury of absolute proof.
+We work with statistical confidence.
+We work with evidence.
+
+We can build a confidence spectrum:
+At one end: deduction - rigorous mathematical proofs.
+At the other end: empirical evidence - ranging from intuition to statistical evidence.
+Hardware verification operates on this spectrum.
+It tries to bring confidence levels to 100% by testing more and more.
+
+<HIERARCHY>
+Let’s build a hierarchy of the world.
+At the bottom we have: Mathematics - pure logic.
+On top of it we have 2 blocks: Computer Science (applied mathematics with algorithms and computation) and Physics (mathematics applied to the real world through measurement).
+
+Now hardware is where these worlds collide:
+Hardware leans on computer science (logic, algorithms, data structures) but is constrained by physics (area, timing, power, noise).
+
+And at the top (for now) we have: Software - running on hardware, assuming the hardware behaves correctly.
+Hardware is a physical manifestation of an algorithm in silicon.
+And that's important to remember when also considering bug-fixing.
+A bug in software can be fixed with a patch.
+But a bug in hardware...
+can only be fixed with a recall.
+
+<COST OF A BUG>
+By nature, hardware bugs are more expensive to fix,
+and they differ in complexity and cost throughout the development stages as well.
+The earlier you catch a bug - the cheaper it is to fix.
+
+At the architecture stage, the cost is minimal - call it 1.
+
+By the coding stage (RTL and verification),
+it can be up to 5 times higher.
+
+In implementation (physical design),
+it grows again - to roughly 15 times the original cost.
+
+By fabrication and testing,
+it doubles once more - around 30 times.
+
+And in production,
+it can reach over 100 times the original cost.
+
+And it keeps increasing throughout the product’s life cycle.
+
+This is why verification is a pre-silicon discipline.
+
+We try to find bugs as early as possible, while the design is still a model,
+so we can be sure it behaves correctly.
+
+Because once it's silicon,
+it's already too late.
+
+<IPO>
+Now I want to introduce a concept I call IPO.
+And I’m not talking about the stock market.
+
+I’m talking about the simplest structure behind almost every algorithm:
+Input → Process → Output
+
+Here is a principle:
+If you know two out of the three, you can solve for the third:
+Input + Process = Output
+Input + Output = Process
+Process + Output = Input
+
+This is not just a mental model.
+This is literally how verification engineers think.
+
+Because verification is built on three fundamental operations:
+Given inputs and a design, we check the outputs. (checking)
+Given inputs and expected outputs, we build a model of the behavior. (modeling)
+Given a design and desired outputs, we generate inputs that expose behaviors. (generating)
+That last one is the jackpot.
+
+Every verification strategy is just choosing which two you trust - and solving for the third.
+
+<BRUTE FORCE>
+Let's say I give you an algorithm and some inputs. Basically: Input + Process.
+How do we make sure the algorithm works?
+The naive answer is: “Run it on all inputs.” That’s fine for small problems.
+
+But engineers know that small examples are the human domain.
+The computer domain is dominated by scale.
+
+In other words: Complexity kills brute force.
+Let’s make it real with a simple example: addition.
+
+We want to verify a module that does: C = A + B
+Assume A and B are 32-bit values.
+How many input combinations exist?
+A has 2³² possibilities.
+B has 2³² possibilities.
+So A,B together have: 2³² × 2³² = 2⁶⁴ combinations.
+
+That’s about 18 quintillion.
+
+Even if you could run a billion tests per second—
+you’re still not finishing this in a useful timeframe.
+So brute force is not an option.
+
+Which means we need a different approach to reach the "truth".
+Not mathematical proof necessarily…
+but a statistical one!
+And that is exactly what verification is.
+
+<VERIFICATION VS VALIDATION>
+Here is a definition you should remember:
+Verification is the process of building evidence that a design meets its specification.
+
+Not proving.
+Not checking.
+Building evidence.
+
+And “evidence” implies something critical:
+Verification is not binary.
+It is a confidence curve.
+
+You start with low confidence. You run tests. You raise confidence.
+And at some point, you decide it is high enough to ship.
+
+Now let’s remove a common confusion:
+
+Verification asks:
+Did we build it right?
+
+Validation asks:
+Did we build the right thing?
+
+Verification compares the design to the spec.
+Validation compares the spec to reality.
+
+And here is the dangerous part:
+You can verify perfectly - against the wrong specification.
+That is a product failure.
+
+Which leads to a brutal truth:
+Verification assumes the specification is correct.
+If the specification is wrong - the entire verification effort is meaningless.
+
+The spec is the covenant.
+And if the covenant is wrong - change the religion.
+
+<FUNCTIONAL VERIFICATION>
+Back to addition: how do we “prove” an adder?
+We can’t brute force 2⁶⁴ cases.
+So what do we do?
+We do what engineers always do: we find properties
+Properties are statements that must always hold.
+
+For addition, examples include:
+Identity: A + 0 = A
+Commutativity: A + B = B + A
+Monotonicity (unsigned): if B > 0 then A + B ≥ A (until overflow)
+Overflow behavior: carry-out must match the sum exceeding 32 bits
+Edge behavior: max values, min values, signed vs unsigned behavior.
+
+These are not tests.
+These are invariants.
+Truths we expect the system to obey.
+
+Here’s the core move:
+You take an enormous input space… and you split it into meaningful classes.
+
+You don’t test individual numbers.
+You test classes of behavior.
+
+For addition, those classes could be:
+Unsigned classes: No carry, local carry, long carry chains, full-width carry, overflow out of MSB
+Signed classes: positive + positive, negative + negative, positive + negative, edge cases around: 0, -1, max, min
+Structural patterns: all zeros, all ones, alternating bits, single hot bit, dense random patterns.
+
+Each partition represents a different mode of behavior.
+If a bug exists, it will reveal itself differently across them.
+
+You’re not trying to cover all inputs.
+You’re trying to cover all behaviors that matter.
+This is functional verification.
+
+<INPUT SPACE>
+The input space is multi-dimensional.
+
+For two 32-bit integers,
+you’re not dealing with “two numbers” - you’re dealing with 64 independent bits.
+That is a 64-dimensional binary space.
+
+Each bit is a dimension.
+Each combination is a point in that space.
+
+As systems grow, this space becomes enormous.
+And more importantly: it is not uniform.
+
+Some regions are common.
+Some regions are rare.
+And bugs tend to live in the rare regions.
+
+<CLASSES / PARTITIONS>
+So we need structure.
+We partition the input space into meaningful classes.
+
+<FIX THIS>
+<FIX THIS>
+<FIX THIS>
+A good partition has two properties:
+It represents a distinct mode of behavior (carry chains, overflow, sign interactions…)
+And if a bug exists, it will reveal itself differently across partitions.
+Otherwise, you’re just categorizing for fun.
+And different partitions of the same space can reveal different bugs.
+<FIX THIS>
+<FIX THIS>
+<FIX THIS>
+
+<DIRECT TESTING>
+The simplest approach to verification is called directed testing.
+You hand-pick specific cases:
+
+0 + 0 = 0  
+1 + 1 = 2  
+0xFFFFFFFF + 1 = 0  
+0x7FFFFFFF + 1 = 0x80000000  
+
+Directed tests are fast and precise: they target known behaviors.
+But they have a fatal flaw: they only test what you thought of.
+And verification is about finding what you didn’t think of.
+
+<RANDOM TESTING>
+So you try randomness.
+Generate random inputs.
+Let the system explore the input space.
+
+But raw random has a problem.
+In high-dimensional spaces, most samples fall into “typical” regions.
+Rare behaviors, like long carry chains, are extremely unlikely.
+
+Probability multiplies.
+If one condition has a 1% chance,
+five independent conditions drop to 1 in 10 billion.
+And those rare corners are exactly where bugs hide.
+
+<CONSTRAINT RANDOM TESTING>
+So we need randomness... with intent.
+Constraint-random testing does exactly that.
+You still randomize inputs, but you guide the distribution.
+You force the system to visit meaningful regions.
+
+For example:
+- Force carry chains
+- Force edge values
+- Force signed interactions
+- Force boundary conditions
+
+You’re not leave it to chance.
+You’re determining fate.
+You are sampling the space like a scientist: not uniformly, but purposefully.
+
+This gives you something powerful:
+Statistical confidence over meaningful behaviors.
+And it’s important to be precise:
+CRT does not prove correctness.
+It builds evidence.
+Evidence strong enough to ship.
+
+<REFERENCE MODEL>
+So far, we can generate inputs,
+and we can run the design.
+But how do we know the output is correct?
+We need a reference.
+
+This is where the IPO becomes practical:
+Input: A,B
+Process: adder
+Output: adder result
+
+To verify correctness, <show previous image of IPOs>
+you need an independent “truth generator”: the Reference Model.
+Also called the Golden Model.
+
+For an adder, this is simple.
+We compute:
+expected_sum = A + B  
+(using a wider type)
+
+Then we compare:
+expected_sum vs actual_sum  
+expected_carry vs actual_carry  
+
+This comparison is the core of verification.
+It is the verification atomic operation.
+This is where evidence is produced.
+Everything else is just setup.
+
+If they differ, you found a counterexample.
+And counterexamples are gold.
+
+For simple designs like adders, the reference model is trivial.
+But real systems are not.
+
+In a network protocol, correctness depends on:
+ordering rules, timing constraints, backpressure, retries, distributed state machines  
+Now the question becomes:
+How do you define “correct” - without depending on the design itself?
+
+This is one of the challenges of verification.
+And this is why verification environments rely on:
+reference models (often abstract), invariants, sanity rules, coverage models.
+
+<ASSERTIONS>
+The adder is a minimal example.
+But the verification principle scales.
+
+Earlier, we defined properties.
+Assertions are how they are encoded as always-on rules.
+
+For the adder, assertions take forms such as:
+When B is zero, output must equal A
+Carry-out must match overflow beyond 32 bits
+Output must be stable after a clock edge (in a clocked design)
+
+Assertions are powerful because they:
+catch violations immediately
+localize failures
+enforce invariants
+
+Assertions act as constraints that the design must obey.
+
+<COVERAGE>
+A question I get asked often is "Who checks the verification?"
+If the verification engineer did his job, who makes sure he did a good job?
+Is there a verification engineer for the verification engineer?
+And what about him? Is there a recursion of verification engineers?
+
+The answer is... it's verification engineers all the way down.
+Just kidding, the real answer is Coverage.
+
+Coverage is a mapping of the classes of behavior we used in the CRT, and tightly coupled with it.
+Coverage maps the behaviors we care about, and CRT is one way to hit them.
+Coverage answers questions like:
+	Did we test all classes?
+	Did we hit overflow cases?
+	Did we see long carry chains?
+	Did we see both signed and unsigned extremes?
+
+There are two main types:
+	Code coverage - did we execute the line of code in the design? (statements, branches, toggles…)
+	Functional coverage - did we hit the behaviors we care about? (input space classes)
+
+If verification is evidence, coverage measures completeness.
+It doesn’t guarantee correctness, but it reveals blind spots.
+
+So when is verification “done”?
+There is no universal rule. But there is a practical answer.
+
+You stop verification when:
+	coverage goals are met (code + functional)
+	bug discovery has stabilized
+	the remaining risk is acceptable (cost + schedule)
+
+And this is where things become hard.
+Adders are simple. Real systems are not. A chip may contain:
+	cryptographic engines
+	network protocols
+	ML accelerators
+	out-of-order cores
+	cache coherence
+	interconnect fabrics
+
+The input space is no longer just numbers. It becomes:
+	sequences, concurrency, timing, interactions, protocol rules, error conditions, ...
+
+That’s where verification becomes an art:
+	choosing the right partitions
+	designing meaningful constraints
+	building reference models
+	defining coverage
+All to ultimately find the unknown unknowns
+
+<FORMAL VERIFICATION>
+At one end of the spectrum: mathematical proof.
+At the other: statistical evidence.
+Formal verification pushes toward the mathematical end.
+It attempts to prove that a property holds for all inputs or find a counterexample.  
+
+This defines the second axis of verification:
+Functional verification — simulation, sampling, evidence  .
+Formal verification — proof and counterexample under assumptions.  
+
+But formal is not a magic solution either:
+	it can explode in complexity
+	it depends on assumptions
+	it proves properties, not entire systems by default
+
+So the real industry strategy is: Use both.
+Simulation to explore and integrate.
+Formal to lock down critical invariants.
+
+The general rule of thumb:
+Use formal for small modules, mostly arbiters, ECCs and synchronizers.
+Use functional for everything else.
+
+<SUMMARY>
+Let’s compress the whole episode into one statement:
+	Verification is gathering evidence that a design behaves according to its specification.
+
+And the adder taught us the method:
+
+The input space is too large to brute force
+So we partition into meaningful behaviors
+
+Navigate the input space using directed tests and constraint-random testing
+Compare outputs against a reference
+
+Invariants are enforced with assertions
+And we collect coverage on what we hit
+
+We stop when evidence is strong enough to accept risk
+That’s verification.
+
+Not QA testing.
+Not guessing.
+Evidence.
+
+<OUTRO>
+Hey, this is the end of the video. I hope you enjoyed it!
+If you learned something new today please leave a like.
+
+There's a lot more to explore - subscribe to Verification Paradise.
+
+We'll keep growing the tree of knowledge.
+Amen.

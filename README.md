@@ -1,0 +1,1 @@
+manim -pqm videos\video_01_what_is_verification\scenes\scene_004_spectrum.py Scene004Spectrum

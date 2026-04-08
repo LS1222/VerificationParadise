@@ -1,0 +1,57 @@
+Video Type: Tutorial
+
+#INTRO:
+Welcome back to the Tree of Knowledge.
+Take a bite from the forbidden fruit, but be warned - everything comes with a cost.
+
+Like bugs! What is the cost of a bug?
+Well… that depends on several things:
+criticality, logic, frequency - and most importantly, where and when it’s found.
+Today, we’re talking about the real cost of bugs.
+
+Let’s start with a misconception.
+People say: “A bug is a bug.”
+No.
+A software bug and a hardware bug live in completely different universes.
+
+Software bugs:
+	Can usually be patched
+	Deployment cost is often near zero
+	Fix time: minutes → days
+	Worst case? A rollback, downtime, angry tweets
+
+Hardware bugs:
+	Cannot be patched (mostly)
+	Fix requires changing physics
+	Fix time: months → years
+	Worst case? Product recalls, lawsuits, brand damage, company death
+
+In software, a bug is embarrassing.
+In hardware, a bug is a bad omen for the company.
+
+Here’s the brutal truth: The later you find a bug, the more expensive it becomes.
+Exponentially.
+Let’s walk through the hardware lifecycle.
+
+1. Architecture Stage
+	This is where ideas are still cheap.
+
+Bug type: wrong assumptions, missing use-cases, flawed specs
+
+Fix: whiteboard, document change, meeting
+
+Cost:
+
+Relative: ×1
+
+Absolute: ~$100–$1K
+
+This is the cheapest bug you will ever fix.
+And the ones everyone ignores.
+
+2. RTL / HDL / Coding Stage
+
+#OUTRO:
+I hope you enjoyed the video.
+Let me know what we should cover next.
+Like, subscribe, and spread the word about Verification Paradise.
