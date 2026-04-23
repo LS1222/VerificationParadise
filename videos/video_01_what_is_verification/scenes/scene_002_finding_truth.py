@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
@@ -19,7 +19,7 @@ class Scene002Truth(VPScene):
     def construct(self):
         title = make_title("How do we know something is true?")
 
-        claim = Circle(radius=0.8, color=VP_BLUE)
+        claim = Circle(radius=0.8, color=BLUE)
         claim_label = make_body("Claim").scale(0.6).move_to(claim)
         claim_group = VGroup(claim, claim_label)
 

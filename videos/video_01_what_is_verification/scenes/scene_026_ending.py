@@ -8,14 +8,14 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
 from common.utils.base_scene import VPScene
 
 
-class Scene020MultiDimensional(VPScene):
+class Scene027Ending(VPScene):
     def construct(self):
         title = make_subtitle("Absence of evidence\n\t\t\tis not\nevidence of absence")
 

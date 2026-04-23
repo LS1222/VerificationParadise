@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
@@ -20,7 +20,7 @@ class Scene001Knowledge(VPScene):
         title = make_title("Types of Knowledge")
 
         circles = VGroup(
-            Circle(radius=1.0, color=VP_BLUE),
+            Circle(radius=1.0, color=BLUE),
             Circle(radius=1.8, color=BLUE_E),
             Circle(radius=2.6, color=BLUE_D),
         )

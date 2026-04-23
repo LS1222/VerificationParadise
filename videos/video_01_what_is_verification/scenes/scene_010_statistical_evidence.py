@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
@@ -17,7 +17,7 @@ from common.utils.base_scene import VPScene
 
 class Scene010StatisticalEvidence(VPScene):
     def construct(self):
-        title = make_subtitle("Absence of evidence\n\t\t\tis not\nevidence of absence")
+        title = make_subtitle("Statistical Evidence!").scale(1.8)
 
-        self.play(Write(title), run_time=3)
+        self.play(Write(title), run_time=1.5)
         self.wait()

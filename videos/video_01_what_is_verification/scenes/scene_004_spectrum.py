@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
@@ -17,7 +17,7 @@ from common.utils.base_scene import VPScene
 
 class Scene004Spectrum(VPScene):
     def construct(self):
-        axis = Line(LEFT * 4.5, RIGHT * 4.5, color=VP_WHITE)
+        axis = Line(LEFT * 4.5, RIGHT * 4.5, color=WHITE)
 
         points = [
             axis.point_from_proportion(0.0),
@@ -28,7 +28,7 @@ class Scene004Spectrum(VPScene):
         ]
 
         ticks = VGroup(*[
-            Line(p + UP * 0.12, p + DOWN * 0.12, color=VP_WHITE)
+            Line(p + UP * 0.12, p + DOWN * 0.12, color=WHITE)
             for p in points
         ])
 
@@ -38,7 +38,7 @@ class Scene004Spectrum(VPScene):
         reddit_label = make_body("I saw that on Reddit").scale(0.45).move_to(points[3] + DOWN * 0.6)
         engineer_label = make_body("Trust me,\nI'm an engineer").scale(0.5).move_to(points[4] + UP * 0.7)
 
-        cursor = Dot(point=points[0], color=VP_GOLD)
+        cursor = Dot(point=points[0], color=GOLD)
 
         self.play(Create(axis), Create(ticks))
         self.play(FadeIn(math_label))

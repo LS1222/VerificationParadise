@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from manim import *
 
 # styles
-from common.styles.colors import *
+
 from common.styles.theme import *
 
 # base scene
@@ -19,7 +19,7 @@ class Scene005Hierarchy(VPScene):
     def construct(self):
         title = make_title("Layers of Engineering")
 
-        math_box = Rectangle(width=7.0, height=0.9, color=VP_BLUE)
+        math_box = Rectangle(width=7.0, height=0.9, color=BLUE)
         math_label = make_body("Mathematics").scale(0.6).move_to(math_box)
 
         physics_box = Rectangle(width=3.2, height=0.9, color=BLUE_D)
@@ -28,7 +28,7 @@ class Scene005Hierarchy(VPScene):
         cs_box = Rectangle(width=3.2, height=0.9, color=BLUE_E)
         cs_label = make_body("Computer Science").scale(0.55).move_to(cs_box)
 
-        hardware_box = Rectangle(width=5.2, height=0.9, color=VP_GOLD)
+        hardware_box = Rectangle(width=5.2, height=0.9, color=GOLD)
         hardware_label = make_body("Hardware").scale(0.6).move_to(hardware_box)
 
         software_box = Rectangle(width=4.2, height=0.8, color=GRAY_B)
@@ -44,11 +44,11 @@ class Scene005Hierarchy(VPScene):
         hardware_group = VGroup(hardware_box, hardware_label).next_to(VGroup(physics_group, cs_group), UP, buff=0.5)
         software_group = VGroup(software_box, software_label).next_to(hardware_group, UP, buff=0.5)
 
-        line_m_p = Line(math_box.get_top() + LEFT * 1.7, physics_box.get_bottom(), color=VP_WHITE)
-        line_m_cs = Line(math_box.get_top() + RIGHT * 1.7, cs_box.get_bottom(), color=VP_WHITE)
-        line_p_h = Line(physics_box.get_top(), hardware_box.get_bottom() + LEFT * 1.2, color=VP_WHITE)
-        line_cs_h = Line(cs_box.get_top(), hardware_box.get_bottom() + RIGHT * 1.2, color=VP_WHITE)
-        line_h_s = Line(hardware_box.get_top(), software_box.get_bottom(), color=VP_WHITE)
+        line_m_p = Line(math_box.get_top() + LEFT * 1.7, physics_box.get_bottom(), color=WHITE)
+        line_m_cs = Line(math_box.get_top() + RIGHT * 1.7, cs_box.get_bottom(), color=WHITE)
+        line_p_h = Line(physics_box.get_top(), hardware_box.get_bottom() + LEFT * 1.2, color=WHITE)
+        line_cs_h = Line(cs_box.get_top(), hardware_box.get_bottom() + RIGHT * 1.2, color=WHITE)
+        line_h_s = Line(hardware_box.get_top(), software_box.get_bottom(), color=WHITE)
 
         self.play(Write(title), run_time=2)
         self.play(title.animate.to_edge(UP))

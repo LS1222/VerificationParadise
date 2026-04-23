@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from manim import *
 
-from common.styles.colors import *
+
 from common.styles.theme import *
 from common.utils.base_scene import VPScene
 
@@ -22,7 +22,7 @@ class Scene006BugCost(VPScene):
             y_range=[0, np.log10(130), 1],
             x_length=10,
             y_length=5.5,
-            axis_config={"color": VP_WHITE},
+            axis_config={"color": WHITE},
             tips=False,
         )
 
@@ -43,12 +43,12 @@ class Scene006BugCost(VPScene):
         points_high = [axes.c2p(x, np.log10(y)) for x, y in zip(x_vals, y_high)]
 
         low_dots = VGroup(*[
-            Dot(p, color=VP_BLUE, radius=0.05) for p in points_low
+            Dot(p, color=BLUE, radius=0.05) for p in points_low
         ])
         high_dots = VGroup(*[
             Dot(
                 p,
-                color=VP_RED if i == len(points_high) - 1 else VP_GOLD,
+                color=RED if i == len(points_high) - 1 else GOLD,
                 radius=0.05 if i < len(points_high) - 1 else 0.07,
             )
             for i, p in enumerate(points_high)
@@ -60,12 +60,12 @@ class Scene006BugCost(VPScene):
         ])
 
         segments_low = [
-            Line(points_low[i], points_low[i + 1], color=VP_BLUE, stroke_width=4)
+            Line(points_low[i], points_low[i + 1], color=BLUE, stroke_width=4)
             for i in range(len(points_low) - 1)
         ]
 
         segments_high = [
-            Line(points_high[i], points_high[i + 1], color=VP_RED, stroke_width=4)
+            Line(points_high[i], points_high[i + 1], color=RED, stroke_width=4)
             for i in range(len(points_high) - 1)
         ]
 
@@ -75,7 +75,7 @@ class Scene006BugCost(VPScene):
                 points_low[i + 1],
                 points_high[i + 1],
                 points_high[i],
-                color=VP_GOLD,
+                color=GOLD,
                 fill_opacity=0.85,
                 stroke_width=0,
             )
@@ -87,7 +87,7 @@ class Scene006BugCost(VPScene):
             end=DOWN * 3.5,
             dash_length=0.1,
             dashed_ratio=0.5,
-            color=VP_WHITE,
+            color=WHITE,
         )
         dotted_line.shift(RIGHT * 0.85)
 
@@ -104,7 +104,7 @@ class Scene006BugCost(VPScene):
             tick = Line(
                 y_pos + LEFT * 0.1,
                 y_pos + RIGHT * 0.1,
-                color=VP_WHITE,
+                color=WHITE,
                 stroke_width=2,
             )
             label = make_body(f"{y}x").scale(0.3).next_to(y_pos, LEFT, buff=0.15)
@@ -114,7 +114,7 @@ class Scene006BugCost(VPScene):
 
         left_box = SurroundingRectangle(
             VGroup(stage_labels[0], stage_labels[1], pre_label),
-            color=VP_GREEN,
+            color=GREEN,
             buff=0.18,
         )
 
@@ -151,8 +151,8 @@ class Scene006BugCost(VPScene):
         self.wait()
 
         self.play(
-            Indicate(high_dots[-1], color=VP_RED),
-            Indicate(cost_labels[-1], color=VP_RED),
+            Indicate(high_dots[-1], color=RED),
+            Indicate(cost_labels[-1], color=RED),
         )
         self.wait()
 

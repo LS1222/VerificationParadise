@@ -180,9 +180,6 @@ Which leads to a brutal truth:
 Verification assumes the specification is correct.
 If the specification is wrong - the entire verification effort is meaningless.
 
-The spec is the covenant.
-And if the covenant is wrong - change the religion.
-
 <FUNCTIONAL VERIFICATION>
 Back to addition: how do we “prove” an adder?
 We can’t brute force 2⁶⁴ cases.
@@ -195,7 +192,7 @@ Identity: A + 0 = A
 Commutativity: A + B = B + A
 Monotonicity (unsigned): if B > 0 then A + B ≥ A (until overflow)
 Overflow behavior: carry-out must match the sum exceeding 32 bits
-Edge behavior: max values, min values, signed vs unsigned behavior.
+Edge cases behavior: max values, min values, signed vs unsigned behavior.
 
 These are not tests.
 These are invariants.
@@ -240,17 +237,10 @@ And bugs tend to live in the rare regions.
 So we need structure.
 We partition the input space into meaningful classes.
 
-<FIX THIS>
-<FIX THIS>
-<FIX THIS>
 A good partition has two properties:
-It represents a distinct mode of behavior (carry chains, overflow, sign interactions…)
-And if a bug exists, it will reveal itself differently across partitions.
+It represents a distinct mode of behavior (signage, parity, overflow…) and can be easily categorized.
+If a bug exists, it will reveal itself differently across partitions.
 Otherwise, you’re just categorizing for fun.
-And different partitions of the same space can reveal different bugs.
-<FIX THIS>
-<FIX THIS>
-<FIX THIS>
 
 <DIRECT TESTING>
 The simplest approach to verification is called directed testing.
